@@ -16,7 +16,7 @@ function Navbar() {
           animate={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
-          className="bg-[#605B51] flex px-4 py-5 md:px-15 items-center justify-between font-poppins"
+          className="bg-[#605B51] flex px-4 py-5 md:px-15 items-center justify-between font-poppins w-full"
         >
             <Link to='/' className="flex items-center justify-center gap-3 text-[#E6F082]">
                     <img 
