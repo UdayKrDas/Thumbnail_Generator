@@ -16,7 +16,7 @@ function Navbar() {
           animate={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 250, damping: 70, mass: 1 }}
-          className="bg-[#605B51] flex px-4 py-5 md:px-10 items-center justify-between font-poppins"
+          className="bg-[#605B51] flex px-4 py-5 md:px-15 items-center justify-between font-poppins"
         >
             <Link to='/' className="flex items-center justify-center gap-3 text-[#E6F082]">
                     <img 
@@ -27,16 +27,32 @@ function Navbar() {
             </Link>   
             
             <div className="hidden md:flex items-center gap-5 text-[#E6F082]">
-              <Link to='/'>Home</Link>
-              <Link to='/generate' >Generate</Link>
-              <Link to='/my-generation' >My Generations</Link>  
+              <Link to='/' className="hover:text-amber-100 hover:scale-110 transition-all duration-200 ease-in-out hover:px-2">Home</Link>
+              <Link to='/generate'  className="hover:text-amber-100 hover:scale-110 transition-all duration-200 ease-in-out hover:px-2">Generate</Link>
+              <Link to='/my-generation'  className="hover:text-amber-100 hover:scale-110 transition-all duration-200 ease-in-out hover:px-2">My Generations</Link>  
             </div>
 
             <button 
                 onClick={()=> navigate('/login')}
-                className="hidden md:block px-6 py-2.5 bg-pink-600 hover:bg-pink-700 active:scale-95 transition-all rounded-full">
+                className="hidden md:block px-6 py-2.5 bg-[#D8D365]/90 hover:bg-[#D8D365] active:scale-95 transition-all rounded-xl">
                     Get Started
             </button>
+            <button onClick={() => setIsOpen(true)} className="md:hidden">
+                    <MenuIcon size={26} className="active:scale-90 transition text-[#D8D365] " />
+                </button>
+
+            <div className={`fixed inset-0 z-100 bg-black/60 backdrop-blur flex flex-col items-center justify-center text-lg text-amber-200 font-bold gap-3 md:hidden transition-transform duration-400 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
+
+                    <Link onClick={() => setIsOpen(false)} to='/'className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">Home</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/generate'className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">Generate</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/my-generation'className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">My Generations</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/login' className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">Login</Link>
+
+                
+                <button onClick={() => setIsOpen(false)} className="active:ring-3 active:ring-white aspect-square size-10 p-1 items-center justify-center bg-[#D8D365] hover:bg-amber-400 active:scale-70 transition text-white rounded-md flex absolute top-5 right-8">
+                    <XIcon />
+                </button>
+            </div>    
         
         </motion.nav>
     </div>
