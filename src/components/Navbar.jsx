@@ -43,10 +43,10 @@ function Navbar() {
 
             <div className={`fixed inset-0 z-100 bg-black/60 backdrop-blur flex flex-col items-center justify-center text-lg text-amber-200 font-bold gap-3 md:hidden transition-transform duration-400 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}>
 
-                    <Link onClick={() => setIsOpen(false)} to='/'className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">Home</Link>
-                    <Link onClick={() => setIsOpen(false)} to='/generate'className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">Generate</Link>
-                    <Link onClick={() => setIsOpen(false)} to='/my-generation'className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">My Generations</Link>
-                    <Link onClick={() => setIsOpen(false)} to='/login' className="bg-[#605B51] px-3 py-2 active:scale-90 active:text-amber-300">Login</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/'className="bg-[#605B51] rounded-lg px-3 py-2 active:scale-90 active:text-amber-300">Home</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/generate'className="bg-[#605B51] rounded-lg px-3 py-2 active:scale-90 active:text-amber-300">Generate</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/my-generation'className="bg-[#605B51] rounded-lg px-3 py-2 active:scale-90 active:text-amber-300">My Generations</Link>
+                    <Link onClick={() => setIsOpen(false)} to='/login' className="bg-[#605B51] rounded-lg px-3 py-2 active:scale-90 active:text-amber-300">Login</Link>
 
                 
                 <button onClick={() => setIsOpen(false)} className="active:ring-3 active:ring-white aspect-square size-10 p-1 items-center justify-center bg-[#D8D365] hover:bg-amber-400 active:scale-70 transition text-white rounded-md flex absolute top-5 right-8">
