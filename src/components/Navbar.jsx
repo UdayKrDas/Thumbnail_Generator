@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { motion } from "motion/react";
 
+import logo from "../assets/logo.png"
+
 function Navbar() {
 
     const [isOpen, setIsOpen] = useState(false);
@@ -20,7 +22,7 @@ function Navbar() {
         >
             <Link to='/' className="flex items-center justify-center gap-3 text-[#E6F082]">
                     <img 
-                    src="/logo.png" alt="logo"
+                    src={logo} alt="logo"
                     className="h-8.5 w-auto"
                     />
                     <h1 className="text-xl font-semibold">Thumb Gen</h1>
