@@ -94,7 +94,7 @@ function Home() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          transition={{ delayChildren: stagger(0.5) }}
+          transition={{ delayChildren: stagger(0.8) }}
           className="flex flex-col md:flex-row gap-4 mt-5 lg:gap-7">
             {featuresData.map( (e) => (
               <motion.div variants={itemVariantsY} key={e.id} 
