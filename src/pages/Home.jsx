@@ -1,7 +1,6 @@
 import { motion, spring, stagger } from "motion/react"
 import robot from "../assets/robot-painting.png"
 import { useNavigate } from "react-router"
-import { Opacity } from "lucide-react"
 
 function Home() {
 
