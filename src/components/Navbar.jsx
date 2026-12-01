@@ -23,7 +23,7 @@ function Navbar() {
             <Link to='/' className="flex items-center justify-center gap-3 text-[#E6F082]">
                     <img 
                     src={logo} alt="logo"
-                    className="h-8.5 w-auto"
+                    className="h-8.5 w-auto hover:rotate-360 active:rotate-360 duration-300"
                     />
                     <h1 className="text-xl font-semibold">Thumb Gen</h1>
             </Link>   
