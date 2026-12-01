@@ -1,10 +1,32 @@
-import { motion, spring, stagger } from "motion/react"
+import { easeInOut, motion, spring, stagger } from "motion/react"
 import robot from "../assets/robot-painting.png"
 import { useNavigate } from "react-router"
+
+import BoltIcon from '@mui/icons-material/Bolt';
+import PaletteIcon from '@mui/icons-material/Palette';
+import AdsClickIcon from '@mui/icons-material/AdsClick';
 
 function Home() {
 
   const navigate = useNavigate()
+
+  const featuresData = [
+    {
+    id: 1,
+    title: "Instant Generation",
+    description: "Type your video title and get ready-to-use thumbnails in seconds."
+  },
+  {
+    id: 2,
+    title: "Easy Customization",
+    description: "Browse our Thumbnail styles, choose your aspect ratio & color combination. You can also add Additional Details for even better accuracy."
+  },
+  {
+    id: 3,
+    title: "Built for More Clicks",
+    description: "Designed with focus on every detail to grab attention and boost views."
+  }
+  ]
 
   const itemVariantsY = {
   hidden: { y: 50, opacity: 0 },
@@ -57,7 +79,36 @@ function Home() {
         </motion.div>
       </div>
 
-      
+      <div className="mt-10 lg:mt-20">
+        <motion.div className="flex flex-col items-center justify-center">
+          <motion.h1 
+          initial={{y: 30, opacity: 0}}
+          whileInView={{y:0, opacity: 1}}
+          viewport={{ once: true }}
+          transition={{
+            duration: 0.5,
+            ease: easeInOut
+          }}
+          className="text-xl md:text-2xl text-[#E6F082] font-semibold ">Thumb Gen Features</motion.h1>
+          <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          transition={{ delayChildren: stagger(0.5) }}
+          className="flex flex-col md:flex-row gap-4 mt-5 lg:gap-7">
+            {featuresData.map( (e) => (
+              <motion.div variants={itemVariantsY} key={e.id} 
+              
+              className="bg-black/60 rounded-xl px-6 py-9 min-h-20 group shadow-[4px_3px_0px_black] flex flex-col justify-normal mb-2 w-70 md:w-60 hover:scale-102 duration-300 ease-in-out active:scale-95 lg:w-80" >
+                <h1 className="text-[#E6F082]/70 text-xl font-bold drop-shadow-amber-300 drop-shadow-[1px_2px_5px]/60 group-hover:drop-shadow-[1px_1px_9px]/100 group-hover:scale-105 duration-200 mb-2">{e.title}</h1>
+                <p className="text-[#E6F082]/40">{e.description}</p>
+              </motion.div>
+            ) )}
+          </motion.div>
+
+        </motion.div>
+      </div>
+    
     </div>
   )
 }
