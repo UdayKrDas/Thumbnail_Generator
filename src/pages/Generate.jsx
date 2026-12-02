@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useParams } from "react-router"
 import AspectRatioSelector from "../components/AspectRatioSelector";
 import { colorSchemes } from "../assets/assets";
+import StyleSelector from "../components/StyleSelector";
+import ColorSchemeSelector from "../components/ColorSchemeSelector";
 
 function Generate() {
   
@@ -44,8 +46,15 @@ function Generate() {
 
               {/* Aspect Ratio  */}
               <AspectRatioSelector value={aspectRatio} onChange={setAspectRatio}/>
+
+
               {/* Styles  */}
+              <StyleSelector value={style} onChange={setStyle} isOpen={styleDropdownOpen} setIsOpen={setStyleDropdownOpen} />
+
+
               {/* Color Palette  */}
+              <ColorSchemeSelector value={colorSchemeId} onChange={setColorSchemeId} />
+
 
               {/* Details  */}
               <div className="space-y-2">
