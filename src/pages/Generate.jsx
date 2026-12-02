@@ -4,6 +4,7 @@ import AspectRatioSelector from "../components/AspectRatioSelector";
 import { colorSchemes } from "../assets/assets";
 import StyleSelector from "../components/StyleSelector";
 import ColorSchemeSelector from "../components/ColorSchemeSelector";
+import PreviewPanel from "../components/PreviewPanel";
 
 function Generate() {
   
@@ -20,15 +21,24 @@ function Generate() {
  const [styleDropdownOpen, setStyleDropdownOpen] = useState(false)
 
   return (
-    <div className="pt-24 min-h-screen font-poppins">
+    <div className="pt-24 min-h-screen font-poppins -mt-25">
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-28 lg:pb-8">
-        <div className="grid lg:grid-cols-[400px_1fr] gap-8">
+        <div className="grid lg:grid-cols-[600px_1fr] gap-8">
 
-          <div></div>
+          {/* Left side  */}
+          <div>
+            <div className="p-6 rounded-2xl bg-white/8 border border-white/10 shadow-xl pb-10">
+              <h2 className="text-lg font-semibold text-zinc-100 mb-4">Preview</h2>
+              <PreviewPanel thumbnail={thumbnail}
+              isLoading={loading}
+              aspectRatio={aspectRatio}
+              />
+            </div>
+          </div>
 
           {/* Right Side  */}
           <div className={`space-y-6 ${id && 'pointer-events-none'}`}>
-            <div className="p-6 rounded-2xl bg-white/8 border border-white/12 shadow-xl space-y-6">
+            <div className="p-6 rounded-2xl bg-white/8 border border-white/12 shadow-xl space-y-6 ">
               <div>
                 <h2 className="text-xl font-bold text-[#E6F082] mb-1">Generate Your Thumbnail</h2>
                 <p className="text-sm text-zinc-300">Type your idea & AI will handle the rest</p>
