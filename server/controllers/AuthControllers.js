@@ -1,5 +1,5 @@
 
-import User from "../modals/User";
+import User from "../modals/User.js";
 import bcrypt from "bcrypt";
 
 
@@ -83,8 +83,8 @@ export const logoutUser = async (req, res)=>{
             console.log(error);
             return res.status(500).json({message: error.message})
         }
+        return res.json({message: 'Logout successful'})
     })
-    return res.json({message: 'Logout successful'})
 }
 
 // Controllers for User Verify
