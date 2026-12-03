@@ -7,8 +7,8 @@ function AspectRatioSelector({value, onChange}) {
 
     const iconMap = {
         '16:9' : <RectangleHorizontal className="size-6 text-[#E6F082]" />,
-        '9:16' : <RectangleVertical className="size-6 text-[#E6F082]" />,
         '1:1' : <Square className="size-6 text-[#E6F082]" />,
+        '9:16' : <RectangleVertical className="size-6 text-[#E6F082]" />,
     }
 
   return (

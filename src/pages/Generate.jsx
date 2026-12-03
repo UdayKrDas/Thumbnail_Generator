@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams } from "react-router"
 import AspectRatioSelector from "../components/AspectRatioSelector";
-import { colorSchemes } from "../assets/assets";
+import { colorSchemes, dummyThumbnails } from "../assets/assets";
 import StyleSelector from "../components/StyleSelector";
 import ColorSchemeSelector from "../components/ColorSchemeSelector";
 import PreviewPanel from "../components/PreviewPanel";
@@ -19,6 +19,29 @@ function Generate() {
  const [style, setStyle] = useState('Bold & Graphic')
 
  const [styleDropdownOpen, setStyleDropdownOpen] = useState(false)
+
+ const handleGenerate = async () => {
+
+ }
+
+ const fetchThumbnail = async () => {
+    if(id){
+      const thumbnail = dummyThumbnails.find((thumbnail) => thumbnail._id === id );
+      setThumbnail(thumbnail)
+      setAdditionalDetails(thumbnail.user_prompt)
+      setTitle(thumbnail.title)
+      setColorSchemeId(thumbnail.color_scheme)
+      setAspectRatio(thumbnail.aspect_ratio)
+      setStyle(thumbnail.style)
+      setLoading(false)
+    }
+ }
+
+ useEffect(() => {
+  if(id){
+    fetchThumbnail()
+  }
+ }, [id])
 
   return (
     <div className="pt-24 min-h-screen font-poppins -mt-25">
@@ -77,7 +100,7 @@ function Generate() {
 
               {/* Button  */}
               {!id && (
-                <button className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-[#E6F082] to-amber-500 hover:from-amber-600 disabled:cursor-not-allowed transition-colors ">
+                <button onClick={handleGenerate} className="text-[15px] w-full py-3.5 rounded-xl font-medium bg-linear-to-b from-[#E6F082] to-amber-500 hover:from-amber-600 disabled:cursor-not-allowed transition-colors ">
                   {loading ? 'Generating...' : 'Generate Thumbnail'}
                 </button>
               )}

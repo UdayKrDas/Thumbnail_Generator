@@ -6,7 +6,7 @@ import thumb_5 from "./thumb_5.jpg";
 import thumb_6 from "./thumb_6.jpg";
 import thumb_7 from "./thumb_7.jpg";
 
-export const aspectRatios = ["16:9", "9:16", "1:1"];
+export const aspectRatios = ["16:9", "1:1", "9:16"];
 
 export const thumbnailStyles = ["Bold & Graphic", "Minimalist", "Photorealistic", "Illustrated", "Tech/Futuristic"];
 

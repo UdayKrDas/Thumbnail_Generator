@@ -5,8 +5,8 @@ function PreviewPanel({thumbnail, isLoading, aspectRatio}) {
 
     const aspectClasses = {
         '16:9': 'aspect-video',
-        '9:16': 'aspect-[9:16]',
         '1:1': 'aspect-square',
+        '9:16': 'aspect-[9:16]',
     }
 
 
@@ -36,14 +36,14 @@ function PreviewPanel({thumbnail, isLoading, aspectRatio}) {
                     className="h-full w-full object-cover"
                     />
 
-                    <div className="absolute inset-0 flex items-end justify-center bg-black/10 opacity-0 transition-opacity group_hover:opacity-100">
+                    <div className="absolute -inset-3 flex items-end justify-center bg-black/10">
                         <button
                         onClick={onDownload}
                         type="button"
-                        className="mb-6 flex items-center gap-2 rounded-md px-5 py-2.5 text-xs font-medium transition bg-white/30 ring-2 ring-white/40 backdrop-blur hover:scale-105 active:scale-95"
+                        className="mb-6 flex items-center gap-2 rounded-md px-5 py-2.5 text-xs font-medium transition bg-[#454040]/20 ring-2 ring-[#E6F082]/50 backdrop-blur-xs hover:scale-105 active:scale-95 text-[#E6F082] shadow-[5px_4px_0px_black] hover:inset-shadow-sm inset-shadow-[#E6F082] hover:bg-[#454040]/80 text-shadow-[2px_1px_10px_black]"
                         >
                             <DownloadIcon className="size-4"/>
-                            Download Thumbnail
+                            Download
                         </button>
                     </div>
                 </div>
