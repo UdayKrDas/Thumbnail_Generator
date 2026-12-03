@@ -1,8 +1,19 @@
-import React from 'react'
+import { useSearchParams } from 'react-router'
+import { yt_html } from '../assets/assets'
 
 function YoutubePreview() {
+
+  const [searchParams] = useSearchParams()
+
+  const thumbnail_url = searchParams.get('thumbnail_url')
+  const title = searchParams.get('title')
+
+  const new_html = yt_html.replace("%%THUMBNAIL_URL%%", thumbnail_url).replace("%%TITLE%%", title)
+
   return (
-    <div>YoutubePreview</div>
+    <div className='fixed inset-0 z-100 bg-black'>
+      <iframe srcDoc={new_html} width="100%" height="100%" allowFullScreen></iframe>
+    </div>
   )
 }
 
