@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router"
+import { Route, Routes, useLocation } from "react-router"
 import Home from "./pages/Home"
 import Generate from "./pages/Generate"
 import MyGeneration from "./pages/MyGeneration"
@@ -6,9 +6,17 @@ import YoutubePreview from "./pages/YoutubePreview"
 import Login from "./pages/Login"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
+import { useEffect } from "react"
 
 
 function App() {
+
+  const{pathName} = useLocation() 
+  
+  useEffect(()=>{
+    window.scrollTo(0,0)
+  },[pathName])
+
   return (
     <div>
       <Navbar/>
