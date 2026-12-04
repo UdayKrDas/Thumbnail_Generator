@@ -1,7 +1,7 @@
 import fs from "fs";
-import ai from "../configs/ai";
-import Thumbnail from "../models/Thumbnail";
-import { GenerateContentConfig, HarmBlockThreshold, HarmCategory } from '@google/genai';
+import ai from "../configs/ai.js";
+import Thumbnail from "../models/Thumbnail.js";
+import { HarmBlockThreshold, HarmCategory } from '@google/genai';
 import path from 'path';
 import { v2 as cloudinary } from 'cloudinary'
 
@@ -85,14 +85,14 @@ export const generateThumbnail = async (req, res) =>{
             ]
         }
 
-        let prompt = `Create a ${stylePrompts} for: "${title}"`;
+        let prompt = `Create a ${stylePrompts[style]} for: "${title}"`;
 
         if(color_scheme){
-            prompt += `Use a ${colorSchemeDescriptions} color scheme.`
+            prompt += ` Use a ${colorSchemeDescriptions[color_scheme]} color scheme.`
         }
 
         if(user_prompt){
-            prompt +=`Additional details: ${user_prompt}`
+            prompt +=` Additional details: ${user_prompt}`
         }
 
         prompt += `The thumbnail should be ${aspect_ratio}, visually stunning, and designed to maximize click-through rate. Make it bold, professional, and impossible to ignore.`
