@@ -5,7 +5,7 @@ export const getUsersThumbnails = async (req, res)=>{
     try {
         const {userId} = req.session;
 
-        const thumbnail = await Thumbnail.find({userId}).toSorted({createdAt: -1})
+        const thumbnail = await Thumbnail.find({userId}).sort({createdAt: -1})
         res.json({thumbnail})
     } catch (error) {
         console.log(error);
