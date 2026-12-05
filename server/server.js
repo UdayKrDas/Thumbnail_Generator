@@ -16,7 +16,7 @@ app.set("trust proxy", 1);
 
 // Middleware
 app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:3000', 'https://thumbgen-phi.vercel.app/'],
+    origin: ['http://localhost:5173', 'http://localhost:3000', 'https://thumbgen-phi.vercel.app'],
     credentials: true
 }));
 
