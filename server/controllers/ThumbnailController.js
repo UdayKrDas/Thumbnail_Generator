@@ -54,7 +54,7 @@ export const generateThumbnail = async (req, res) =>{
             isGenerating: true
         })
 
-        const model = 'gemini-3-pro-image-preview';
+        const model = 'gemini-3.1-flash-image';
 
         const generationConfig = {
             maxOutputTokens: 32768,
@@ -141,8 +141,8 @@ export const generateThumbnail = async (req, res) =>{
         fs.unlinkSync(filePath)
 
     } catch (error) {
-        console.log(error);
-        res.status(500).json({message: error.message });
+        console.error('FULL ERROR:', error);
+        res.status(500).json({ message: error.message });
     }
 }
 
