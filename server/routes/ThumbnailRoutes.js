@@ -1,5 +1,5 @@
 import express from 'express';
-import { deleteThumbnail, generateThumbnail } from '../controllers/ThumbnailController';
+import { deleteThumbnail, generateThumbnail } from '../controllers/ThumbnailController.js';
 
 const ThumbnailRouter = express.Router();
 
