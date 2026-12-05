@@ -8,7 +8,7 @@ import AuthRouter from "./routes/AuthRoutes.js";
 import ThumbnailRouter from "./routes/ThumbnailRoutes.js";
 import UserRouter from "./routes/UserRoutes.js";
 
-
+app.set("trust proxy", 1);
 
 await connectDB()
 
