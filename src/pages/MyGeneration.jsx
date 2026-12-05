@@ -2,9 +2,13 @@ import { useEffect, useState } from "react"
 import {dummyThumbnails} from "../assets/assets"
 import { Link, useNavigate } from "react-router"
 import { ArrowUpRightIcon, DownloadIcon, TrashIcon } from "lucide-react"
+import toast from "react-hot-toast"
+import api from "../configs/api"
+import { useAuth } from "../context/AuthContext"
 
 function MyGeneration() {
 
+  const {isLoggedIn} = useAuth()
   const navigate = useNavigate()
 
   const aspectRatioClassMap = {
@@ -17,21 +21,48 @@ function MyGeneration() {
   const [loading, setLoading] = useState(false)
 
   const fetchThumbnails = async () =>{
-    setThumbnails(dummyThumbnails)
-    setLoading(false)
+    try {
+      setLoading(true)
+      const {data} = await api.get('/api/user/thumbnails')
+      setThumbnails(data.thumbnails || [])
+    } catch (error) {
+      console.error(error);
+      toast.error(error?.response?.data?.message || error.message)
+    }
+    finally{
+      setLoading(false);
+    }
   }
 
   const handleDownload = (image_url)=>{
-    window.open(image_url, "_blank")
+    const link =  document.createElement('a');
+        link.href = image_url.replace('/upload', '/upload/fl_attachment')
+        document.body.appendChild(link)
+        link.click()
+        link.remove()
   }
 
   const handleDelete = async (id)=>{
-    console.log(id)
+    try {
+
+      const confirm = window.confirm('Are you sure to delete this thumbnail ?')
+      if(!confirm) return;
+
+      const {data} = await api.delete(`/api/thumbnail/delete/${id}`)
+      toast.success(data.message)
+      setThumbnails(thumbnails.filter((t)=> t._id !== id))
+    } catch (error) {
+      console.error(error);
+      toast.error(error?.response?.data?.message || error.message)
+    }
   }
 
   useEffect(()=>{
-    fetchThumbnails()
-  }, [])
+    if(isLoggedIn){
+
+      fetchThumbnails()
+    }
+  }, [isLoggedIn])
 
 
   return (

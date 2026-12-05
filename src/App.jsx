@@ -7,6 +7,8 @@ import Login from "./pages/Login"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import { useEffect } from "react"
+import {Toaster} from 'react-hot-toast'
+import LenisScroll from "./components/LenisScroll"
 
 
 function App() {
@@ -19,6 +21,9 @@ function App() {
 
   return (
     <div>
+      
+      <Toaster />
+      <LenisScroll />
       <Navbar/>
 
       <Routes>
